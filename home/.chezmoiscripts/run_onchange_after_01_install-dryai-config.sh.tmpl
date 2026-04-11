@@ -1,0 +1,20 @@
+#!/bin/bash
+
+set -e
+
+# Re-run this script when the DryAI config changes
+# DryAI config hash: {{ output "sh" "-c" (printf "find %q -type f -exec shasum -a 256 {} + | LC_ALL=C sort | shasum -a 256 | awk '{print $1}'" (joinPath .chezmoi.sourceDir "dot_config/dryai")) }}
+
+if ! command -v dryai &> /dev/null; then
+    echo "⚠️  dryai not available, skipping DryAI install"
+    exit 0
+fi
+
+if [ ! -d "$HOME/.config/dryai" ]; then
+    echo "⚠️  DryAI config not available, skipping DryAI install"
+    exit 0
+fi
+
+echo "🤖 Installing DryAI configuration..."
+cd "$HOME/.config/dryai"
+dryai install

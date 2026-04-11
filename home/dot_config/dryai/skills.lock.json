@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "commit": "df0579f85cb8a360473c921e1343359006100d3c",
+      "importedAt": "2026-04-11T15:12:13.808Z",
+      "name": "find-skills",
+      "path": "skills/find-skills",
+      "repo": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-04-11T15:12:13.808Z"
+    }
+  ]
+}

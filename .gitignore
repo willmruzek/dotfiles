@@ -1,1 +1,5 @@
 .DS_Store
+
+node_modules
+
+home/dot_config/agents/test-output
