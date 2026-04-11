@@ -38,6 +38,9 @@ export HOMEBREW_BUNDLE_FILE=$HOME/.config/homebrew/Brewfile
 # Add personal bin to PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+# Set gnupg home path
+export GNUPGHOME="$HOME/.gnupg"
+
 {{ if eq .machineType "work" -}}
 
 # Set Java home

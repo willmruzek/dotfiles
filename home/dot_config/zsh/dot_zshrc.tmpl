@@ -69,25 +69,18 @@ bindkey "^[b" backward-word
 alias cz="chezmoi"
 alias czd="chezmoi diff"
 alias cza="chezmoi apply"
-(( $+commands[bat] )) && alias cat="bat"
+(( $+commands[bat] )) && alias cat="bat --no-paging"
 (( $+commands[eza] )) && alias ls="eza"
 
-# Load abbreviations
+#################
+# Abbreviations #
+#################
+
 # for abbr_file in $ZDOTDIR/abbreviations/*.zsh; do
 #   source "$abbr_file"
 # done
 
 # abbr import-aliases
-
-# Trigger fzf history search with up arrow
-bindkey '^[[A' fzf-history-widget
-bindkey '^[OA' fzf-history-widget
-
-bindkey -M viins '^[[A' fzf-history-widget
-bindkey -M vicmd '^[[A' fzf-history-widget
-
-bindkey -M viins '^[OA' fzf-history-widget
-bindkey -M vicmd '^[OA' fzf-history-widget
 
 # Enable bash completion in zsh
 autoload -U +X bashcompinit && bashcompinit
@@ -107,3 +100,11 @@ setopt globdots
 test -e "${ZDOTDIR}/.iterm2_shell_integration.zsh" && source "${ZDOTDIR}/.iterm2_shell_integration.zsh"
 
 setup-fzf
+
+# pnpm
+export PNPM_HOME="/Users/mruzekw/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
