@@ -194,3 +194,51 @@ compfile() {
     return 1
   fi
 }
+
+setup-fzf() {
+  # Widgets
+  fzf-history-paste-widget() {
+    zle fzf-history-widget || return
+    zle redisplay
+  }
+  zle -N fzf-history-paste-widget
+
+  fzf-history-exec-widget() {
+    zle fzf-history-widget || return
+    zle accept-line
+  }
+  zle -N fzf-history-exec-widget
+
+  # Execute: Ctrl-R and Up Arrow (bind in all common keymaps: viins, vicmd, emacs, main)
+
+  bindkey -M viins '^R'   fzf-history-exec-widget
+  bindkey -M vicmd '^R'   fzf-history-exec-widget
+  bindkey -M emacs '^R'   fzf-history-exec-widget
+  bindkey -M main  '^R'   fzf-history-exec-widget
+
+  bindkey -M viins '^[[A' fzf-history-exec-widget
+  bindkey -M vicmd '^[[A' fzf-history-exec-widget
+  bindkey -M emacs '^[[A' fzf-history-exec-widget
+  bindkey -M main  '^[[A' fzf-history-exec-widget
+
+  bindkey -M viins '^[OA' fzf-history-exec-widget
+  bindkey -M vicmd '^[OA' fzf-history-exec-widget
+  bindkey -M emacs '^[OA' fzf-history-exec-widget
+  bindkey -M main  '^[OA' fzf-history-exec-widget
+
+  # Paste: Option/Alt+Up (iTerm2) and Option/Alt+Up (VS Code sends this as ctrl-up)
+  # Bind in all common keymaps: viins, vicmd, emacs, main
+
+  # iTerm2 sequence
+  bindkey -M viins '^[[1;3A' fzf-history-paste-widget
+  bindkey -M vicmd '^[[1;3A' fzf-history-paste-widget
+  bindkey -M emacs '^[[1;3A' fzf-history-paste-widget
+  bindkey -M main  '^[[1;3A' fzf-history-paste-widget
+
+  # VS Code integrated terminal sequence
+  bindkey -M viins '^[[1;5A' fzf-history-paste-widget
+  bindkey -M vicmd '^[[1;5A' fzf-history-paste-widget
+  bindkey -M emacs '^[[1;5A' fzf-history-paste-widget
+  bindkey -M main  '^[[1;5A' fzf-history-paste-widget
+}
+
