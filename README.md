@@ -30,7 +30,7 @@ chezmoi init --apply willmruzek
 ## Structure
 
 - `home/` - Contains all dotfiles (chezmoi source directory)
-- `home/.chezmoiscripts/` - Setup scripts (run*once*\* scripts run only on first setup)
+- `home/.chezmoiscripts/` - Setup scripts (run_once_* scripts run only on first setup)
 - `install.sh` - Bootstrap script for new machines
 
 ## Automatic Setup
@@ -85,6 +85,10 @@ Minimal helpers to move VS Code or Cursor user settings between your Mac and thi
   ```
 
 Includes: mcp.json, keybindings.json, settings.json, prompts/ (recursive).
+
+### DryAI config sync
+
+When files under `.config/dryai` change, chezmoi automatically re-runs `dryai install` after applying the updated config. If the `dryai` CLI is not installed yet, the hook skips cleanly.
 
 ## TODO: Future Additions
 

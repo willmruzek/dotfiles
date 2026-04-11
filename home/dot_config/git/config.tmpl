@@ -1,11 +1,16 @@
+{{- $editor := ternary "cursor" "code" (eq .machineType "work") -}}
+
 [user]
   name = {{ .name }}
   email = {{ .email }}
   signingkey = {{ .globalGpGKey }}
 
-
 [init]
   defaultBranch = main
+
+[core]
+  ignoreCase = false
+  editor = {{ $editor }} --wait
 
 [commit]
   gpgsign = true
@@ -18,18 +23,19 @@
 
 [push]
   autoSetupRemote = true
+  followTags = true
 
 [diff]
   tool = default-difftool
 
 [difftool "default-difftool"]
-  cmd = code --wait --diff $LOCAL $REMOTE
+  cmd = {{ $editor }} --wait --diff $LOCAL $REMOTE
 
 [merge]
-  tool = code
+  tool = {{ $editor }}
 
 [mergetool "code"]
-  cmd = code --wait --merge $REMOTE $LOCAL $BASE $MERGED
+  cmd = {{ $editor }} --wait --merge $REMOTE $LOCAL $BASE $MERGED
 
 [alias]
 {{- if eq .machineType "work" }}
