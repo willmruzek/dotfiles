@@ -1,6 +1,7 @@
 {
   "files.associations": {
-    "{dot_zshrc,dot_zprofile,dot_zshenv}.tmpl": "shellscript",
+    "{dot_zshrc,dot_zprofile,dot_zshenv}.tmpl,*.sh.tmpl": "shellscript",
+    "*.sh.tmpl": "shellscript",
     "*.toml.tmpl": "toml"
   }
 }
