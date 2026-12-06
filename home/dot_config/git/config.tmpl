@@ -1,4 +1,7 @@
-{{- $editor := ternary "cursor" "code" (eq .machineType "work") -}}
+{{- $editor := "code --wait" -}}
+{{- if eq .machineType "server" -}}
+{{-   $editor = "nvim" -}}
+{{- end -}}
 
 [user]
   name = {{ .name }}
@@ -10,7 +13,7 @@
 
 [core]
   ignoreCase = false
-  editor = {{ $editor }} --wait
+  editor = {{ $editor }}
 
 [commit]
   gpgsign = true
@@ -25,17 +28,20 @@
   autoSetupRemote = true
   followTags = true
 
+{{- if or (eq .machineType "personal") (eq .machineType "work") }}
+
 [diff]
   tool = default-difftool
 
 [difftool "default-difftool"]
-  cmd = {{ $editor }} --wait --diff $LOCAL $REMOTE
+  cmd = {{ $editor }} --diff $LOCAL $REMOTE
 
 [merge]
   tool = {{ $editor }}
 
 [mergetool "code"]
-  cmd = {{ $editor }} --wait --merge $REMOTE $LOCAL $BASE $MERGED
+  cmd = {{ $editor }} --merge $REMOTE $LOCAL $BASE $MERGED
+{{- end }}
 
 [alias]
 {{- if eq .machineType "work" }}

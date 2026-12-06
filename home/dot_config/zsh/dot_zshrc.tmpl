@@ -21,7 +21,7 @@ plugins=(
     # zsh-autosuggestions-abbreviations-strategy
 )
 
-BREW_BASE={{ output "brew" "--prefix" | trim }}
+BREW_BASE={{ output "sh" "-c" "brew --prefix 2>/dev/null || echo /opt/homebrew" | trim }}
 BREW_OPT="$BREW_BASE/opt"
 BREW_LIB="$BREW_BASE/lib"
 
@@ -97,12 +97,10 @@ YSU_MESSAGE_POSITION="after"
 # Show hidden files in file completions
 setopt globdots
 
-test -e "${ZDOTDIR}/.iterm2_shell_integration.zsh" && source "${ZDOTDIR}/.iterm2_shell_integration.zsh"
-
 setup-fzf
 
 # pnpm
-export PNPM_HOME="/Users/mruzekw/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;

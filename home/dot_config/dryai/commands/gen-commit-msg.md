@@ -1,9 +1,6 @@
 ---
 name: gen-commit-msg
 description: Generate a conventional commit message from the current staged git changes by inspecting git diff --staged.
-
-cursor:
-  disable-model-invocation: true
 ---
 
 # Generate Commit Message

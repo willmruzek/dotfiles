@@ -1,3 +1,4 @@
+{{- if or (eq .machineType "personal") (eq .machineType "work") -}}
 #!/bin/bash
 
 set -e
@@ -15,3 +16,4 @@ elif ! grep -q "pam_tid.so" /etc/pam.d/sudo_local; then
 else
     echo "✅ Touch ID for sudo already configured"
 fi
+{{- end }}

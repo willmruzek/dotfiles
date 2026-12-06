@@ -1,5 +1,5 @@
-sourceDir = "/Users/mruzekw/Code/dotfiles"
-
 [data]
+name = "Test Name"
+globalGpGKey = "ABC123"
 email = "email@work.com"
 machineType = "work"

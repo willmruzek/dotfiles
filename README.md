@@ -67,20 +67,20 @@ chezmoi update
 
 ## Features
 
-### VS Code & Cursor settings sync
+### VS Code settings sync
 
-Minimal helpers to move VS Code or Cursor user settings between your Mac and this repo. Requires git and rsync.
+Minimal helpers to move VS Code user settings between your Mac and this repo. Requires git and rsync.
 
 - Export local → repo:
 
   ```bash
-  ./home/.scripts/export-vscode-settings.sh <vscode|cursor>
+  ./home/.scripts/export-vscode-settings.sh
   ```
 
 - Import repo → local (preview first by default):
 
   ```bash
-  ./home/.scripts/import-vscode-settings.sh <vscode|cursor>
+  ./home/.scripts/import-vscode-settings.sh
   # flags: -n/--dry-run (preview only), -y/--yes (auto-approve)
   ```
 

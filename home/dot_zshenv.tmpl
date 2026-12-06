@@ -40,13 +40,3 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Set gnupg home path
 export GNUPGHOME="$HOME/.gnupg"
-
-{{ if eq .machineType "work" -}}
-
-# Set Java home
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-8.jdk/Contents/Home
-
-# nvm
-export NVM_DIR="$HOME/.nvm"
-
-{{ end }}

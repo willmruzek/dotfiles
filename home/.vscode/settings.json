@@ -89,8 +89,7 @@
   "chat.useNestedAgentsMdFiles": true,
   "chat.useClaudeSkills": true,
   "chat.instructionsFilesLocations": {
-    ".github/instructions": true,
-    "/Users/mruzekw/.aitk/instructions/": true
+    ".github/instructions": true
   },
 
   "diffEditor.ignoreTrimWhitespace": false,
@@ -130,11 +129,7 @@
 
   "workspace-terminals.switchTerminal": "fromWorkspaceTerminals",
 
-  "yaml.schemas": {
-    "file:///Users/mruzekw/.vscode/extensions/continue.continue-1.2.4-darwin-arm64/config-yaml-schema.json": [
-      ".continue/**/*.yaml"
-    ]
-  },
+  "yaml.schemas": {},
 
   "github.copilot.nextEditSuggestions.enabled": true,
   "github.copilot.chat.codesearch.enabled": true,

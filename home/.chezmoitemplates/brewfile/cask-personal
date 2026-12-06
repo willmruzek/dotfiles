@@ -1,0 +1,39 @@
+cask "chatgpt"
+cask "1password-cli"
+cask "discord"
+
+# Browsers
+
+# Notes and productivity
+cask "notion"
+
+# Communication and AI
+cask "zoom"
+
+# Files, sync and networking
+cask "google-drive"
+cask "cyberduck"
+cask "transmit"
+cask "tailscale-app"
+cask "proton-drive"
+cask "proton-mail"
+cask "proton-mail-bridge"
+cask "protonvpn"
+
+# Dev tools
+cask "tableplus"
+cask "sublime-merge"
+cask "zed"
+
+# Utilities
+cask "bartender"
+cask "daisydisk"
+cask "cleanmymac"
+cask "eqmac"
+cask "rectangle-pro"
+cask "sonos"
+cask "vlc"
+cask "synologyassistant"
+
+# Creative and pro apps
+cask "splice"
