@@ -101,10 +101,6 @@ Minimal helpers to move VS Code user settings between your Mac and this repo. Re
 
 Includes: mcp.json, keybindings.json, settings.json, prompts/ (recursive).
 
-### DryAI config sync
-
-When files under `.config/dryai` change, chezmoi automatically runs `dry-ai --config-root "$HOME/.config/dryai" sync` after applying the updated config. The CLI comes from the `dry-ai` npm package. If it is not installed yet, the hook skips cleanly.
-
 ## TODO: Future Additions
 
 ### 🎯 High Priority - Core Development Tools
