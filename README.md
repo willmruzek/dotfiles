@@ -14,6 +14,21 @@ sh -c "$(curl -fsLS https://raw.githubusercontent.com/willmruzek/dotfiles/master
 chezmoi init --apply willmruzek
 ```
 
+## First-run Checklist
+
+- [ ] Choose the correct machine type during setup: `personal`, `work`, or `server`.
+- [ ] Complete the interactive SSH and GPG key-generation prompts. Existing keys are kept. Use passphrases; SSH setup adds its passphrase to macOS Keychain. For GPG, choose “Save in Keychain” if offered by pinentry-mac.
+- [ ] Add the SSH **public** key (`~/.ssh/id_ed25519.pub`) to your GitHub account. Never upload the private key (`~/.ssh/id_ed25519`).
+- [ ] Register the GPG public key with GitHub. Find its fingerprint with `gpg --list-secret-keys --keyid-format=long`, then export it with `gpg --armor --export <fingerprint>`.
+- [ ] Open a new terminal and confirm your Git identity and signing settings:
+
+  ```bash
+  git config --global user.name
+  git config --global user.email
+  git config --global user.signingkey
+  git config --global commit.gpgsign
+  ```
+
 ## What's Included
 
 - **Git configuration** (`.gitconfig`)

@@ -3,14 +3,12 @@
 {{-   $editor = "nvim" -}}
 {{- end -}}
 
-{{- $signingKey := output "sh" "-c" "gpg -K --with-colons 2>/dev/null | awk -F: '/^sec:/ {print $5; exit}'" | trim -}}
-
 [user]
   name = {{ .name }}
   email = {{ .email }}
-{{- if $signingKey }}
-  signingkey = {{ $signingKey }}
-{{- end }}
+
+[include]
+  path = ~/.config/git/signing
 
 [init]
   defaultBranch = main
@@ -18,15 +16,6 @@
 [core]
   ignoreCase = false
   editor = {{ $editor }}
-
-{{- if $signingKey }}
-
-[commit]
-  gpgsign = true
-
-[tag]
-  gpgSign = true
-{{- end }}
 
 [pull]
   rebase = false

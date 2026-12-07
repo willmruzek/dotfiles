@@ -16,6 +16,16 @@ else
     gpg --gen-key
 fi
 
-key_id=$(gpg --list-secret-keys --keyid-format=long | awk '/^sec/ {print $2}' | cut -d/ -f2)
-echo "🔑 GPG key ID: $key_id"
-echo "   git signing is configured automatically from this key"
+signingKey=$(gpg --list-secret-keys --with-colons | awk -F: '$1 == "sec" {primary = 1; next} primary && $1 == "fpr" {print $10; exit}')
+if [ -z "$signingKey" ]; then
+    echo "No GPG secret key found; Git signing was not configured." >&2
+    exit 1
+fi
+
+signingConfig="$HOME/.config/git/signing"
+mkdir -p "$(dirname "$signingConfig")"
+git config --file "$signingConfig" user.signingKey "$signingKey"
+git config --file "$signingConfig" commit.gpgSign true
+git config --file "$signingConfig" tag.gpgSign true
+
+echo "Git signing configured with GPG key: $signingKey"
