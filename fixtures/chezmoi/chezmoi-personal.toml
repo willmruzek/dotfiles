@@ -1,5 +1,4 @@
 [data]
 name = "Test Name"
-globalGpGKey = "ABC123"
 email = "personal@email.com"
 machineType = "personal"

@@ -1,0 +1,21 @@
+#!/bin/bash
+
+set -e
+
+if ! command -v gpg &>/dev/null; then
+    echo "⚠️  gpg not available, skipping key generation"
+    exit 0
+fi
+
+if gpg --list-secret-keys --keyid-format=long 2>/dev/null | grep -q "^sec"; then
+    echo "✅ GPG key already exists"
+else
+    echo "🔐 Generating GPG key..."
+    echo "   You'll be prompted for a passphrase — tick 'Save in Keychain' to"
+    echo "   store it in macOS Keychain."
+    gpg --gen-key
+fi
+
+key_id=$(gpg --list-secret-keys --keyid-format=long | awk '/^sec/ {print $2}' | cut -d/ -f2)
+echo "🔑 GPG key ID: $key_id"
+echo "   git signing is configured automatically from this key"

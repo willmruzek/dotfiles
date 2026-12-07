@@ -1,6 +1,5 @@
 {{- $name := promptStringOnce . "name" "Enter your name for Git commits" "Some Name" -}}
 {{- $email := promptStringOnce . "email" "Enter your email for Git commits" "some@email.com" -}}
-{{- $globalGpGKey := promptStringOnce . "globalGpGKey" "Enter your global GPG key for Git commits" "xxx" -}}
 
 {{- $machineTypeChoices := list "personal" "work" "server" -}}
 {{- $machineType := promptChoiceOnce . "machineType" "What type of machine is this?" $machineTypeChoices -}}
@@ -11,7 +10,6 @@ sourceDir = {{ .chezmoi.sourceDir | quote }}
     name = {{ $name | quote }}
     email = {{ $email | quote }}
     machineType = {{ $machineType | quote }}
-    globalGpGKey = {{ $globalGpGKey | quote }}
 
 [edit]
     command = "code"

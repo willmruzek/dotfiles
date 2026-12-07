@@ -1,0 +1,19 @@
+#!/bin/bash
+
+set -e
+
+key="$HOME/.ssh/id_ed25519"
+
+if [ -f "$key" ]; then
+    echo "✅ SSH key already exists"
+    exit 0
+fi
+
+echo "🔑 Generating SSH key (ed25519)..."
+echo "   You'll be prompted for a passphrase — it's stored in macOS Keychain."
+ssh-keygen -t ed25519 -C "{{ .email }}" -f "$key"
+
+echo "🔐 Adding SSH key passphrase to Keychain..."
+ssh-add --apple-use-keychain "$key"
+
+echo "✅ SSH key created: $key.pub"

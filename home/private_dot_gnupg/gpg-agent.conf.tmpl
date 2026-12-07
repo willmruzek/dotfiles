@@ -9,11 +9,6 @@
 default-cache-ttl 28800
 max-cache-ttl 28800
 
-# Prevent storing passphrases in any external system keychain
-# (like macOS Keychain or KDE Wallet). Keeps caching internal to gpg-agent.
-
-no-allow-external-cache
-
 # Specify which pinentry program to use for passphrase prompts.
 # On macOS, pinentry-mac provides a native GUI dialog.
 {{ if lookPath "pinentry-mac" }}
