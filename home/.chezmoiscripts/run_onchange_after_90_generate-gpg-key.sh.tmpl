@@ -2,6 +2,7 @@
 
 set -e
 
+{{ includeTemplate "homebrew-env.sh" . }}
 if ! command -v gpg &>/dev/null; then
     echo "⚠️  gpg not available, skipping key generation"
     exit 0
@@ -29,3 +30,12 @@ git config --file "$signingConfig" commit.gpgSign true
 git config --file "$signingConfig" tag.gpgSign true
 
 echo "Git signing configured with GPG key: $signingKey"
+echo
+echo "Add this public key to GitHub to verify commits signed on this machine:"
+echo "1. Open https://github.com/settings/keys"
+echo "2. Select 'New GPG key' and give it a title identifying this machine."
+echo "3. Paste the entire block below, including the BEGIN and END lines."
+echo "4. Select 'Add GPG key'. Ensure the key's email is verified on GitHub"
+echo "   or matches your GitHub-provided noreply address."
+echo
+gpg --armor --export "$signingKey"
