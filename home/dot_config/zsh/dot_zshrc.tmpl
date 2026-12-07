@@ -25,6 +25,10 @@ BREW_BASE={{ output "sh" "-c" "brew --prefix 2>/dev/null || echo /opt/homebrew" 
 BREW_OPT="$BREW_BASE/opt"
 BREW_LIB="$BREW_BASE/lib"
 
+if command -v fnm &>/dev/null; then
+    eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
 # Point fzf plugin to fzf install location
 export FZF_BASE="$BREW_OPT/fzf"
 

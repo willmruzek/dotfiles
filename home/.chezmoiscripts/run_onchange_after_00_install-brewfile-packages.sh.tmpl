@@ -3,8 +3,9 @@
 set -e
 
 # Re-run this script when the Brewfile changes
-# Brewfile hash: {{ include "dot_config/homebrew/Brewfile.tmpl" | sha256sum }}
+# Brewfile hash: {{ includeTemplate "dot_config/homebrew/Brewfile.tmpl" . | sha256sum }}
 
+{{ includeTemplate "homebrew-env.sh" . }}
 # Install packages from Brewfile if it exists (only if Homebrew is available)
 if command -v brew &> /dev/null && [ -f "$HOME/.config/homebrew/Brewfile" ]; then
     echo "📋 Installing packages from Brewfile..."

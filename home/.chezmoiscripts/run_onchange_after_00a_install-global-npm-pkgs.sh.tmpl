@@ -1,0 +1,18 @@
+#!/bin/bash
+
+set -e
+
+{{ includeTemplate "homebrew-env.sh" . }}
+if ! command -v fnm &>/dev/null; then
+    echo "fnm is required; install the base Brewfile packages first." >&2
+    exit 1
+fi
+
+eval "$(fnm env --shell bash)"
+fnm install --lts --use
+fnm default "$(fnm current)"
+
+npm i -g corepack@0.34.6
+corepack enable pnpm
+
+npm i -g dry-ai@1.0.2

@@ -1,6 +1,7 @@
 brew "pinentry-mac"
 brew "starship"
 brew "fzf"
+brew "fnm"
 brew "gh"
 brew "tree"
 brew "direnv"
