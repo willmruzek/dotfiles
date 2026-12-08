@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Merge Devin sandbox exclusions into ~/.config/devin/config.json.
+
+chezmoi modify_ script: chezmoi pipes the current target file (or empty
+stdin on a fresh machine) through this script and applies the output.
+Keeps every existing key untouched; only ensures the sandbox.excluded
+rules below are present.
+
+Excluded commands run *outside* the Devin CLI sandbox — git commit needs
+this so it can reach gpg-agent (the sandbox blocks the IPC socket and
+signing fails). "ask" keeps each run behind an approval prompt.
+"""
+import json
+import sys
+
+RULES = {
+    "ask": ["Exec(git commit *)"],
+    "allow": [],
+    "deny": [],
+}
+
+raw = sys.stdin.read().strip()
+data = json.loads(raw) if raw else {}
+
+excluded = data.setdefault("sandbox", {}).setdefault("excluded", {})
+for verdict, rules in RULES.items():
+    lst = excluded.setdefault(verdict, [])
+    for rule in rules:
+        if rule not in lst:
+            lst.append(rule)
+
+json.dump(data, sys.stdout, indent=2)
+sys.stdout.write("\n")

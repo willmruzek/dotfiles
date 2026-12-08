@@ -5,10 +5,5 @@
       "Write(./**)"
     ],
     "deny": []
-  },
-  "sandbox": {
-    "excluded": {
-      "ask": ["Exec(git commit *)"]
-    }
   }
 }
