@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+skills_dir={{ joinPath .chezmoi.destDir ".agents/skills" | quote }}
+
+if [[ -L "$skills_dir" || ( -e "$skills_dir" && ! -d "$skills_dir" ) ]]; then
+  printf 'Expected a directory at %s; refusing to apply\n' "$skills_dir" >&2
+  exit 1
+fi
+[[ -d "$skills_dir" ]] || exit 0
+
+expected="$(
+  {
+    :
+{{ range glob (joinPath .chezmoi.sourceDir "dot_agents/exact_skills/*/SKILL.md") }}
+    printf '%s\n' {{ base (dir .) | quote }}
+{{ end }}
+{{ range $path, $_ := fromToml (include ".chezmoiexternal.toml") }}
+{{ if regexMatch `^\.agents/skills/[A-Za-z0-9_-]+$` $path }}
+    printf '%s\n' {{ $path | trimPrefix ".agents/skills/" | quote }}
+{{ end }}
+{{ end }}
+  } | LC_ALL=C sort -u
+)"
+
+shopt -s nullglob dotglob
+unknown=0
+for skill in "$skills_dir"/*; do
+  name="${skill##*/}"
+  if ! grep -Fxq -- "$name" <<< "$expected"; then
+    printf 'Unlisted global skill: %s\n' "$skill" >&2
+    unknown=1
+  fi
+done
+
+if (( unknown )); then
+  printf 'Aborting chezmoi apply; add these entries to dotfiles or remove them from %s first.\n' "$skills_dir" >&2
+  exit 1
+fi

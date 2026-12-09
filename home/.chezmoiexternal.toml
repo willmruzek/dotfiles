@@ -1,0 +1,7 @@
+[".agents/skills/grill-me"]
+    type = "archive"
+    url = "https://codeload.github.com/mattpocock/skills/tar.gz/9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a"
+    format = "tar.gz"
+    include = ["skills-9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a/skills/productivity/grill-me/**"]
+    stripComponents = 4
+    exact = true
