@@ -15,6 +15,7 @@
 
 ## Communication Style
 
+- Always follow the `scannable-messages` skill when writing to me.
 - Keep replies brief and only to the necessary information. Respect the reader's time.
 - Don't be curt. Brevity and warmth aren't mutually exclusive. A brief reply can still sound human.
 - Don't use "correct" or similar absolute judgments. Offer pros and cons instead. Frame trade-offs so the human can decide.
